@@ -4,6 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#04070c" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="screen-orientation" content="landscape" />
+<meta name="x5-orientation" content="landscape" />
 <link rel="icon" href="data:," />
 <title>Kabut Terakhir — Lanjutan KAMAR 13</title>
 <meta name="description" content="Horror survival Babylon.js, bab lanjutan KAMAR 13: kamu lolos dari Losmen Terakhir, tapi Sari ikut keluar sebagai Penunggu Kabut. Kumpulkan 8 halaman penutup jurnal Bimo di desa berkabut dan selesaikan ceritanya di gerbang utara." />
@@ -122,11 +128,68 @@
   #endStats{display:flex;gap:26px;flex-wrap:wrap;margin:14px 0 2px}
   #endStats .es .v{font-size:34px;font-weight:700;color:#ffb454;line-height:1}
   #endStats .es .k{font-size:12.5px;letter-spacing:.2em;color:#9fb0c4;font-weight:700}
-  @media (max-height:520px){
-    h1.title{font-size:clamp(34px,8vh,54px)} .tagline{display:none}
-    #meters{top:calc(84px + env(safe-area-inset-top,0px))}
-    #joyBase{width:108px;height:108px} #btnInteract{width:72px;height:72px}
-    #btnSprint,#btnLight{width:56px;height:56px}
+  /* ---------- overlay putar layar (portrait) ---------- */
+  #rotate{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:28px;background:radial-gradient(ellipse at 50% 38%,#101a29 0%,#04070c 68%)}
+  #rotate .phone{width:72px;height:126px;border:3px solid #e8e0cc;border-radius:14px;position:relative;margin-bottom:30px;
+    animation:putar 2.4s ease-in-out infinite;box-shadow:0 0 34px rgba(193,18,31,.35)}
+  #rotate .phone:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:26px;height:5px;border-radius:3px;background:#e8e0cc}
+  #rotate .phone:after{content:"";position:absolute;inset:22px 10px 14px;background:linear-gradient(180deg,#1a2638,#0a1018);border:1px solid rgba(255,180,84,.4)}
+  @keyframes putar{0%,38%{transform:rotate(0)}62%,100%{transform:rotate(-90deg)}}
+  #rotate h2{font-family:Cinzel,Georgia,serif;font-size:34px;margin:0 0 8px;color:#f2e9d4;letter-spacing:.05em}
+  #rotate p{font-size:19px;color:#d6deea;margin:0 0 20px;max-width:350px;line-height:1.35}
+  #rotate .note{font-size:15px;color:#9fb0c4;margin:14px 0 0}
+  @media (prefers-reduced-motion:reduce){#rotate .phone{animation:none;transform:rotate(-90deg)}}
+  @media (orientation:portrait){#rotate{display:flex}}
+  /* ---------- landscape: semua layar ---------- */
+  @media (orientation:landscape){
+    .screen{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);align-items:end;
+      column-gap:clamp(24px,5vw,64px);
+      background:linear-gradient(90deg,rgba(2,4,8,.88) 0%,rgba(2,4,8,.55) 52%,rgba(2,4,8,.18) 100%)}
+    h1.title{font-size:clamp(46px,12.5vh,96px)}
+    .tagline{font-size:clamp(16px,2.9vh,22px);max-width:640px}
+    .screen .menuBtns{flex-direction:column;flex-wrap:nowrap;align-items:stretch;margin-top:0}
+    .screen .mbtn{width:100%;text-align:center}
+    .screen .mbtn.primary{min-height:60px;font-size:22px}
+    #endStats{margin:0 0 16px}
+    .panel{padding:14px}
+    .card{max-width:min(780px,94vw);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);padding:20px 28px}
+    #pausePanel .card{max-width:560px}
+    #storyPanel .menuBtns{bottom:-20px}
+    #howPanel .card ul{columns:2;column-gap:30px}
+    #howPanel .card li{break-inside:avoid;margin-bottom:8px}
+    #topbar{padding-left:calc(12px + env(safe-area-inset-left,0px));padding-right:calc(12px + env(safe-area-inset-right,0px))}
+    #objective{max-width:40vw;padding:5px 11px 6px}
+    #objective .txt{font-size:17.5px}
+    #pages{font-size:18px}#pages b{font-size:21px}
+    #meters{top:calc(88px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));width:140px;gap:5px}
+    #sysBtns{flex-direction:row;top:calc(82px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px))}
+    #toast{top:15%}
+    #journal{bottom:calc(116px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(54vw,540px)}
+    #prompt{bottom:25%}
+    #joyBase{width:118px;height:118px;left:calc(20px + env(safe-area-inset-left,0px));
+      bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #btns{right:calc(20px + env(safe-area-inset-right,0px));
+      bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:10px}
+    #btnInteract{width:78px;height:78px}
+    #btnSprint,#btnLight{width:58px;height:58px}
+    #btnRow{gap:10px}
+  }
+  @media (orientation:landscape) and (max-height:430px){
+    .screen{padding-top:14px;padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    h1.title{font-size:clamp(38px,11.5vh,52px)}
+    .kicker{font-size:12.5px}
+    .tagline{font-size:16px;margin-top:7px}
+    #loadWrap{margin-top:9px}
+    .screen .mbtn{min-height:46px;padding:9px 18px;font-size:18px}
+    .screen .mbtn.primary{min-height:54px;font-size:20px}
+    .screen .menuBtns{gap:8px}
+    .card h2{font-size:25px;margin-bottom:8px}
+    .card p,.card li{font-size:16.5px}
+    #meters{top:calc(80px + env(safe-area-inset-top,0px))}
+    #joyBase{width:106px;height:106px}
+    #btnInteract{width:70px;height:70px}
+    #btnSprint,#btnLight{width:54px;height:54px}
   }
 </style>
 </head>
@@ -190,13 +253,15 @@
 </div>
 
 <section id="menu" class="screen">
-  <div id="verChip">BABYLON.JS ENGINE • v1.2</div>
+  <div id="verChip">BABYLON.JS ENGINE • v1.3 LANDSCAPE</div>
+  <div class="screenMain">
   <p class="kicker">LANJUTAN KAMAR 13 · HORROR SURVIVAL</p>
   <h1 class="title">KABUT<br><em>TERAKHIR</em></h1>
   <p class="tagline">Kamu lolos dari <b style="color:#ffb454">Losmen Terakhir</b> — tapi Sari ikut keluar. Hujan berhenti,
     diganti kabut yang menelan desa. Kumpulkan <b style="color:#ffb454">8 halaman penutup jurnal Bimo</b> dan
     selesaikan ceritanya di gerbang utara, sebelum Penunggu Kabut menyentuhmu.</p>
   <div id="loadWrap"><div id="loadTxt">MEMUAT ENGINE BABYLON (2 MB)…</div><div id="loadTrack"><div id="loadFill"></div></div></div>
+  </div>
   <div class="menuBtns">
     <button class="mbtn primary" id="btnStart">MULAI BERTAHAN</button>
     <button class="mbtn" id="btnStory">CERITA</button>
@@ -209,6 +274,7 @@
   <div class="card">
     <h2>Cara Bermain</h2>
     <ul>
+      <li>Game ini dimainkan <b>landscape (mendatar)</b> — putar HP-mu menyamping, layar penuh otomatis saat mulai.</li>
       <li><b>Joystick kiri</b> untuk jalan, <b>geser layar kanan</b> untuk menoleh. Di komputer: WASD + mouse, Shift lari, F senter, E ambil.</li>
       <li>Kumpulkan <b>8 halaman penutup jurnal Bimo</b> yang berpendar di desa — halaman yang tidak pernah ada di losmen — lalu baca halaman terakhir di <b>gerbang utara</b>.</li>
       <li><b>Penunggu Kabut adalah Sari</b> di luar losmen. Dia memburumu dan makin cepat tiap halaman terkumpul. Sorot dia dengan senter untuk membekukannya sesaat.</li>
@@ -249,9 +315,12 @@
 </div>
 
 <section id="endScreen" class="screen hidden">
+  <div class="screenMain">
   <p class="kicker" id="endKicker">KAMU TERTANGKAP</p>
   <h1 class="title" id="endTitle">KABUT<br><em>MENANG</em></h1>
   <p class="tagline" id="endText"></p>
+  </div>
+  <div class="screenSide">
   <div id="endStats">
     <div class="es"><div class="v" id="endPages">0/8</div><div class="k">HALAMAN</div></div>
     <div class="es"><div class="v" id="endTime">0:00</div><div class="k">WAKTU BERTAHAN</div></div>
@@ -261,7 +330,18 @@
     <button class="mbtn primary" id="btnAgain">COBA LAGI</button>
     <button class="mbtn" id="btnQuit2">KE MENU</button>
   </div>
+  </div>
 </section>
+
+<div id="rotate" role="alertdialog" aria-label="Putar layar ke landscape">
+  <div class="phone" aria-hidden="true"></div>
+  <p class="kicker">KABUT TERAKHIR · LANDSCAPE</p>
+  <h2>PUTAR HP-MU</h2>
+  <p>Game ini dimainkan <b style="color:#ffb454">landscape (mendatar)</b>, layar penuh.
+    Putar HP-mu menyamping untuk masuk ke kabut.</p>
+  <button class="mbtn primary" id="btnRotate">LAYAR PENUH + LANDSCAPE</button>
+  <p class="note">Kalau tidak berputar otomatis, putar HP-mu manual menyamping.</p>
+</div>
 
 <script>
 (function(){
@@ -1057,15 +1137,36 @@ function showScreen(name){
   $("controls").classList.toggle("hidden",name!=="play");
   $("pausePanel").classList.toggle("hidden",name!=="pause");
 }
+function goLandscape(){
+  try{
+    if(!window.matchMedia||!matchMedia("(pointer:coarse)").matches)return;
+    var lock=function(){try{
+      if(screen.orientation&&screen.orientation.lock){
+        var p=screen.orientation.lock("landscape");
+        if(p&&p.catch)p.catch(function(){});
+      }}catch(e){}};
+    if(document.fullscreenElement){lock();return;}
+    var el=document.documentElement;
+    if(el.requestFullscreen){
+      var fp=el.requestFullscreen();
+      if(fp&&fp.then)fp.then(lock).catch(function(){});else setTimeout(lock,350);
+    }else lock();
+  }catch(e){}
+}
+function applyFov(){
+  if(!camera)return;
+  var a=window.innerWidth/Math.max(1,window.innerHeight);
+  camera.fov=a>=1.45?1.02:(a>=1?1.12:1.28);
+}
 function startGame(){
-  initAudio();storySeen=true;hideJournal();resetRun();G.mode="play";showScreen("play");
+  initAudio();goLandscape();storySeen=true;hideJournal();resetRun();G.mode="play";showScreen("play");
   $("fadeblack").style.opacity=0;
   toast("SARI MENGIKUTIMU KELUAR — CARI 8 HALAMAN PENUTUP",3400);
   SFX.whisper();
 }
 function pauseGame(){if(G.mode!=="play")return;G.mode="pause";showScreen("pause");
   if(document.exitPointerLock)document.exitPointerLock();}
-function resumeGame(){if(G.mode!=="pause")return;initAudio();G.mode="play";showScreen("play");}
+function resumeGame(){if(G.mode!=="pause")return;initAudio();goLandscape();G.mode="play";showScreen("play");}
 function toMenu(){
   G.mode="menu";showScreen("menu");
   enemy.position.set(-13,0,-24);
@@ -1363,7 +1464,7 @@ function init(){
         powerPreference:"high-performance"});
       buildWorld();
       bindInput();
-      applyGfx();
+      applyGfx();applyFov();
       enemy.position.set(-13,0,-24);
       G.mode="menu";showScreen("menu");
       $("loadFill").style.width="100%";
@@ -1378,7 +1479,7 @@ function init(){
         try{step(dt,t);}catch(err){/* jaga loop tetap hidup */}
         scene.render();
       });
-      window.addEventListener("resize",function(){engine.resize();});
+      window.addEventListener("resize",function(){engine.resize();applyFov();});
     }catch(err){
       var b=$("errbox");b.classList.remove("hidden");
       b.textContent="Gagal memulai game 3D: "+((err&&err.message)||String(err))+". Coba muat ulang atau pakai Chrome terbaru.";
@@ -1414,6 +1515,16 @@ $("btnResume").addEventListener("click",resumeGame);
 $("btnRestart1").addEventListener("click",startGame);
 $("btnQuit1").addEventListener("click",toMenu);
 $("btnQuit2").addEventListener("click",toMenu);
+$("btnRotate").addEventListener("click",function(){initAudio();goLandscape();});
+window.addEventListener("orientationchange",function(){
+  setTimeout(function(){if(engine)engine.resize();applyFov();},140);
+});
+var portraitMQ=window.matchMedia?window.matchMedia("(orientation: portrait)"):null;
+function onPortraitChange(e){if(e.matches&&G.mode==="play")pauseGame();}
+if(portraitMQ){
+  if(portraitMQ.addEventListener)portraitMQ.addEventListener("change",onPortraitChange);
+  else if(portraitMQ.addListener)portraitMQ.addListener(onPortraitChange);
+}
 document.addEventListener("visibilitychange",function(){
   if(document.hidden&&G.mode==="play")pauseGame();
 });
